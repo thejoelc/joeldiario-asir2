@@ -39,8 +39,7 @@ export default async function SemanaPage({ params }: Props) {
           {pad(s.numero)}
         </div>
         <p className="kicker" data-in style={{ ["--d" as string]: ".06s" }}>
-          Semana {s.numero} · {fechaLarga(s.inicio)} — {fechaLarga(s.fin)} · {s.lecturaMin} min de lectura
-        </p>
+          Semana {s.numero} · {fechaLarga(s.inicio)} — {fechaLarga(s.fin)}        </p>
         <h1 className="entrada-title" data-in style={{ ["--d" as string]: ".12s" }}>
           {s.titulo}
         </h1>
@@ -75,10 +74,6 @@ export default async function SemanaPage({ params }: Props) {
               <div>
                 <dt className="mono">Periodo</dt>
                 <dd>{fechaLarga(s.inicio)}</dd>
-              </div>
-              <div>
-                <dt className="mono">Lectura</dt>
-                <dd>{s.lecturaMin} min</dd>
               </div>
             </dl>
 

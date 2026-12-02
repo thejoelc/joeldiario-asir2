@@ -63,7 +63,7 @@ npm run nueva-semana
 ### Entrada semanal (`/semanas/[slug]`)
 - Layout editorial a 2 columnas en escritorio:
   - **Columna principal**: contenido Markdown renderizado con botón **Copiar** en bloques `<pre>` y **lightbox** al hacer clic en cualquier imagen (`components/ProseEnhancer.tsx`).
-  - **Barra lateral fija (`sticky`)**: semana, periodo, tiempo estimado de lectura, etiquetas (`#...`) e índice automático (`en esta semana`) cuando la entrada incluye encabezados `##` o `###`.
+  - **Barra lateral fija (`sticky`)**: semana, periodo, etiquetas (`#...`) e índice automático (`en esta semana`) cuando la entrada incluye encabezados `##` o `###`.
 - Navegación inferior entre semana anterior y siguiente.
 
 ### Navegación y efectos globales
@@ -138,7 +138,7 @@ content/semanas/
   semana-01.md ... 21.md     Entradas semanales en Markdown
 lib/
   formato.ts                 Utilidades de formato de fechas y números (cliente/servidor)
-  semanas.ts                 Lectura de Markdown, ordenación, tiempo de lectura y TOC
+  semanas.ts                 Lectura de Markdown, ordenación y TOC
 scripts/
   nueva-semana.mjs           Script CLI para generar el siguiente fichero de semana
 ```

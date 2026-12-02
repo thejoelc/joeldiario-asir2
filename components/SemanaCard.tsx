@@ -12,7 +12,6 @@ export default function SemanaCard({ s, destacada = false }: { s: Semana; destac
         </span>
         <span className="card-date mono">
           {rango(s)}
-          {publicada ? ` · ${s.lecturaMin} min` : ""}
         </span>
       </div>
       <h3 className="card-title">{publicada ? s.titulo : `Semana ${s.numero}`}</h3>

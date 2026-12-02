@@ -20,7 +20,6 @@ export interface Semana {
   estado: Estado;
   resumen: string;
   etiquetas: string[];
-  lecturaMin: number;
 }
 
 export interface SemanaCompleta extends Semana {
@@ -82,7 +81,6 @@ function leer(archivo: string) {
   const inicio = toDate(data.fecha, archivo);
   const fin = new Date(inicio.getTime() + 4 * DIA_MS); // lunes → viernes
   const numero = Number(data.semana);
-  const palabras = content.trim() ? content.trim().split(/\s+/).length : 0;
 
   const meta: Semana = {
     slug: archivo.replace(/\.md$/, ""),
@@ -93,7 +91,6 @@ function leer(archivo: string) {
     estado: data.estado === "publicado" ? "publicado" : "pendiente",
     resumen: data.resumen ? String(data.resumen) : "",
     etiquetas: Array.isArray(data.etiquetas) ? data.etiquetas.map(String) : [],
-    lecturaMin: Math.max(1, Math.round(palabras / 180)),
   };
   return { meta, content };
 }
