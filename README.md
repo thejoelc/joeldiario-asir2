@@ -34,7 +34,7 @@ npm run start
 npm run nueva-semana
 ```
 
-> **Nota sobre la intro:** La pantalla de introducción solo se reproduce una vez por sesión del navegador (`sessionStorage.getItem('intro')`). Para volver a verla en local, abre una pestaña de incógnito o ejecuta `sessionStorage.removeItem('intro')` en la consola del navegador y recarga. También se omite automáticamente si el sistema tiene activado `prefers-reduced-motion`.
+> **Nota sobre la intro:** La pantalla de introducción solo se reproduce en la portada (`/`) y una única vez por navegador (`localStorage.getItem('intro')`); quien entra directamente a una semana va al contenido. Para volver a verla en local, abre una ventana de incógnito o ejecuta `localStorage.removeItem('intro')` en la consola del navegador y recarga la portada. También se omite automáticamente si el sistema tiene activado `prefers-reduced-motion`.
 
 ---
 
@@ -61,10 +61,11 @@ npm run nueva-semana
 - Las semanas con `estado: pendiente` se agrupan al final en un bloque colapsable (`// calendario previsto`) para no llenar la vista principal de tarjetas vacías.
 
 ### Entrada semanal (`/semanas/[slug]`)
-- Layout editorial a 2 columnas en escritorio:
-  - **Columna principal**: contenido Markdown renderizado con botón **Copiar** en bloques `<pre>` y **lightbox** al hacer clic en cualquier imagen (`components/ProseEnhancer.tsx`).
-  - **Barra lateral fija (`sticky`)**: semana, periodo, etiquetas (`#...`) e índice automático (`en esta semana`) cuando la entrada incluye encabezados `##` o `###`.
-- Navegación inferior entre semana anterior y siguiente.
+- Una sola columna de lectura: cabecera con «Semana NN de 21» y periodo, título, resumen y etiquetas.
+- **Índice en línea (`en esta semana`)** bajo la cabecera cuando la entrada tiene dos o más encabezados `##`.
+- Contenido Markdown con botón **Copiar** en bloques `<pre>` y **lightbox** al hacer clic en cualquier imagen (`components/ProseEnhancer.tsx`).
+- Navegación inferior entre semana anterior y siguiente. En la última semana escrita se anuncia la próxima pendiente con sus fechas; en la primera, el inicio del diario.
+- **Impresión / PDF:** al imprimir (o «Guardar como PDF») sale en papel blanco, solo con el contenido.
 
 ### Navegación y efectos globales
 - **Menú superior (`components/NavMenu.tsx`)**: desplegable por meses con todas las semanas publicadas.
@@ -106,7 +107,7 @@ Aquí puedes escribir en Markdown normal: listas, tablas, citas (`>`), bloques d
 ```
 
 - **Publicar / ocultar:** Solo las semanas con `estado: publicado` generan página propia (`/semanas/semana-XX`) y aparecen en el menú desplegable. Las que tienen `estado: pendiente` se muestran únicamente dentro del calendario previsto en `/semanas`.
-- **Índice automático:** Si añades encabezados `##` o `###`, `lib/semanas.ts` genera automáticamente el índice en la barra lateral de la entrada.
+- **Estructura recomendada:** la plantilla (y las semanas pendientes) ya traen las secciones `## Qué hicimos`, `## Qué decidimos` y `## Qué aprendí`. Con dos o más `##`, se genera el índice `en esta semana` bajo el título.
 - **Imágenes:** Guárdalas en `public/imagenes/` y enlázalas como `![descripción](/imagenes/archivo.png)`. Al hacer clic en ellas en la web se abrirán ampliadas en el lightbox.
 - **Semanas ya creadas:** Están generadas de `semana-01.md` a `semana-21.md` (septiembre de 2026 a febrero de 2027, saltando las semanas de Navidad del 21 y 28 de diciembre), con las 10 primeras publicadas y el resto como `pendiente`.
 

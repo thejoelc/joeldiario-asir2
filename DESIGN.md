@@ -206,14 +206,14 @@ Una noche fría casi negra, texto lunar ligeramente lavanda y un espectro violet
 
 ## Layout
 
-Contenedor centrado de 1240px máximo con padding lateral fluido `clamp(1.25rem, 4vw, 3.5rem)`; la lectura de cada semana se estrecha a 1120px. Las secciones respiran con `clamp(5rem, 12vh, 9rem)` arriba y abajo, separadas por un divisor técnico (línea que se desvanece a ambos lados de una etiqueta mono).
+Contenedor centrado de 1240px máximo con padding lateral fluido `clamp(1.25rem, 4vw, 3.5rem)`; la lectura de cada semana se estrecha a 860px (unos 75 caracteres por línea). Las secciones respiran con `clamp(5rem, 12vh, 9rem)` arriba y abajo, separadas por un divisor técnico (línea que se desvanece a ambos lados de una etiqueta mono).
 
 - **Portada:** hero a pantalla completa (100svh) con el nombre arriba y, abajo, una rejilla `1fr / 440px` con la entradilla y la terminal. «Sobre mí» es un bento de `1.35fr 1fr` con la tarjeta de módulos a ancho completo (rejilla de 3 columnas).
 - **Archivo:** cada mes es una fila `250px / 1fr` con la etiqueta del mes pegajosa (`top: 100px`) y tarjetas a 2 columnas.
-- **Entrada semanal:** `1fr / 280px` con la barra lateral pegajosa (`top: 96px`) a la derecha.
+- **Entrada semanal:** una sola columna de lectura: cabecera, índice en línea (si hay 2+ secciones `##`), panel de prosa y navegación anterior/siguiente.
 - **Ritmo:** huecos de 1rem entre tarjetas, 0.85rem dentro del bento, 1.15rem entre bloques internos.
 
-Responsive: a 960px todo pasa a una columna (la barra lateral sube encima del contenido y deja de ser pegajosa; los meses ponen la etiqueta en línea). A 640px las tarjetas y módulos van a 1 columna, el nav esconde el texto del logo y el estado, y el desplegable ocupa todo el ancho con objetivos táctiles más grandes.
+Responsive: a 960px todo pasa a una columna (los meses ponen la etiqueta en línea). A 640px las tarjetas y módulos van a 1 columna, el nav esconde el texto del logo y el estado, y el desplegable ocupa todo el ancho con objetivos táctiles más grandes.
 
 ## Elevation & Depth
 
@@ -274,7 +274,7 @@ Técnicos y vivos: cápsulas claras y una tarjeta-botón grande que reacciona co
 Ventana de 16px de radio con barra superior de tres puntos (rojo, amarillo, verde) y título en mono, cuerpo de 205–240px con scroll, salida coloreada por estado (cian comando, violeta ejecución, verde ok, ámbar aviso) y una fila de comandos rápidos en botones. Es la puerta de entrada interactiva a los datos del diario.
 
 ### Entrada semanal
-Número de semana gigante en Syne con contorno índigo al 25% detrás del título; prosa en un panel de 12px con h2 precedidos de `## ` cian, citas con borde violeta y fondo índigo al 8%, y bloques de código opacos con la etiqueta `// snippet` y botón «Copiar». Barra superior de 2px con el degradado como progreso de lectura.
+Kicker «Semana NN de 21 · periodo». Número de semana gigante en Syne con contorno índigo al 25% (14% en móvil) detrás del título; índice en línea con las secciones `##`; prosa en un panel de 12px con h2 precedidos de `## ` cian, citas con borde violeta y fondo índigo al 8%, y bloques de código opacos con la etiqueta `// snippet` y botón «Copiar». Barra superior de 2px con el degradado como progreso de lectura. Los huecos de la navegación inferior (primera semana, última escrita) se rellenan con una tarjeta discontinua de hito: «inicio del diario» o «semana NN · pendiente · Prevista: fechas». Al imprimir, la página pasa a papel blanco con solo el contenido y una línea de autoría.
 
 ## Do's and Don'ts
 

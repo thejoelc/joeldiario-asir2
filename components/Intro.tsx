@@ -9,7 +9,7 @@ const SALIDA = 650; // ms de la animación de salida
 /** Marca la intro como vista y libera el scroll. */
 function terminar() {
   try {
-    sessionStorage.setItem("intro", "1");
+    localStorage.setItem("intro", "1");
   } catch {}
   document.documentElement.dataset.intro = "seen";
   window.dispatchEvent(new Event("intro:done"));

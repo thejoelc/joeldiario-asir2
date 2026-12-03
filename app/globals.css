@@ -1851,7 +1851,7 @@ a.card:hover .card-arrow {
 /* ═══════════════════ ENTRADA ═══════════════════ */
 
 .entrada {
-  max-width: 1120px;
+  max-width: 860px;
   margin: 0 auto;
   padding: 130px var(--pad) 4rem;
 }
@@ -1913,89 +1913,45 @@ a.card:hover .card-arrow {
   max-width: 56ch;
 }
 
-.entrada-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
-  gap: 1.6rem;
-  align-items: start;
-}
 .entrada-main {
   min-width: 0;
 }
-.entrada-aside {
-  position: sticky;
-  top: 96px;
-}
-.aside-card {
-  border-radius: var(--radius);
-  padding: 1.25rem;
+
+/* índice en línea: solo aparece si la entrada tiene 2 o más secciones ## */
+.entrada-toc {
   display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.2rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.92rem;
 }
-.aside-kicker {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-size: 0.7rem;
-  text-transform: uppercase;
+.entrada-toc > span {
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: var(--c);
-}
-.aside-meta {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-.aside-meta > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.6rem;
-  font-size: 0.86rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
-}
-.aside-meta dt {
-  font-size: 0.74rem;
+  text-transform: uppercase;
   color: var(--dim);
 }
-.aside-meta dd {
-  margin: 0;
-  text-align: right;
-  color: var(--fg);
-}
-.aside-block {
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--line);
-}
-.aside-links a {
-  font-size: 0.8rem;
-  color: var(--muted);
-  transition: color 0.2s;
-}
-.aside-links a:hover {
-  color: var(--fg);
-}
-
 .entrada-toc ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  font-size: 0.88rem;
-}
-.entrada-toc li.is-sub {
-  padding-left: 0.9rem;
-  font-size: 0.82rem;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
 }
 .entrada-toc a {
   color: var(--muted);
-  transition: color 0.2s;
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 4px;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
 }
 .entrada-toc a:hover {
   color: var(--fg);
+  text-decoration-color: var(--c);
 }
 
 .prose {
@@ -2025,6 +1981,11 @@ a.card:hover .card-arrow {
   margin: 2.2rem 0 0.8rem;
   padding-top: 1.4rem;
   border-top: 1px solid var(--line);
+}
+.prose > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 .prose h2::before {
   content: "## ";
@@ -2192,6 +2153,14 @@ a.card:hover .card-arrow {
 .nav-card.next {
   text-align: right;
 }
+.nav-card--hito {
+  border: 1px dashed var(--line-2);
+  background: repeating-linear-gradient(-45deg, transparent 0 10px, rgba(255, 255, 255, 0.012) 10px 20px);
+}
+.nav-card--hito strong {
+  font-weight: 600;
+  color: var(--muted);
+}
 
 /* ═══════════════════ 404 ═══════════════════ */
 
@@ -2313,13 +2282,6 @@ a.card:hover .card-arrow {
   .modulos-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .entrada-grid {
-    grid-template-columns: 1fr;
-  }
-  .entrada-aside {
-    position: static;
-    order: -1;
-  }
   .mes-label {
     position: static;
     flex-direction: row;
@@ -2408,6 +2370,10 @@ a.card:hover .card-arrow {
   .entrada-nav {
     grid-template-columns: 1fr;
   }
+  /* el número de fondo no compite con la fecha en pantallas estrechas */
+  .entrada-num {
+    -webkit-text-stroke-color: rgba(129, 140, 248, 0.14);
+  }
   .nav-card.next {
     text-align: left;
   }
@@ -2417,6 +2383,132 @@ a.card:hover .card-arrow {
   }
   .blob {
     filter: blur(70px);
+  }
+}
+
+/* impresión / guardar como PDF: papel blanco, solo el contenido */
+@media print {
+  @page {
+    margin: 18mm;
+  }
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+    overflow: visible !important;
+  }
+  .bg,
+  .intro,
+  .nav,
+  .footer,
+  .cursor-ring,
+  .read-progress,
+  .skip-link,
+  .scroll-hint,
+  .back,
+  .entrada-num,
+  .entrada-nav,
+  .copy-btn,
+  .lightbox {
+    display: none !important;
+  }
+  [data-in],
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    filter: none !important;
+  }
+  .spot::before,
+  .spot::after,
+  .hero::before {
+    display: none !important;
+  }
+  .glass {
+    background: none !important;
+    border-color: #ccc !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .entrada {
+    max-width: none;
+    padding: 0;
+  }
+  .entrada-head {
+    padding-bottom: 1.2rem;
+  }
+  .entrada-head::before {
+    content: "Diario de Joel Caranqui · 2º ASIR";
+    display: block;
+    margin-bottom: 6mm;
+    font-family: var(--f-mono), monospace;
+    font-size: 8.5pt;
+    color: #666;
+  }
+  .kicker,
+  .entrada-toc > span {
+    color: #555 !important;
+  }
+  .entrada-title {
+    color: #000 !important;
+  }
+  .entrada-lead,
+  .tags li,
+  .entrada-toc a {
+    color: #333 !important;
+  }
+  .tags li {
+    border-color: #bbb !important;
+  }
+  .prose {
+    padding: 0 !important;
+    border: 0 !important;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #111 !important;
+  }
+  .prose strong {
+    color: #000 !important;
+  }
+  .prose a {
+    color: #000 !important;
+  }
+  .prose a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #555;
+  }
+  .prose h2 {
+    border-top-color: #ccc !important;
+    break-after: avoid;
+  }
+  .prose h2::before,
+  .prose pre::before {
+    color: #666 !important;
+  }
+  .prose code,
+  .prose pre code {
+    color: #111 !important;
+    background: #f1f1f1 !important;
+  }
+  .prose pre {
+    background: #f6f6f6 !important;
+    border: 1px solid #ddd !important;
+    white-space: pre-wrap;
+    break-inside: avoid;
+  }
+  .prose blockquote {
+    background: none !important;
+    color: #222 !important;
+    border-left-color: #999 !important;
+  }
+  .prose img {
+    max-height: 60vh;
+    break-inside: avoid;
   }
 }
 

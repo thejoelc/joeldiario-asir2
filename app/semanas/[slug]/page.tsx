@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProseEnhancer from "@/components/ProseEnhancer";
-import { fechaLarga, getPublicadas, getSemana, pad } from "@/lib/semanas";
+import { getPublicadas, getSemana, getSemanas, pad, rango } from "@/lib/semanas";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const s = getSemana(slug);
   if (!s) return {};
-  return { title: `Semana ${s.numero} · ${s.titulo}`, description: s.resumen || undefined };
+  return { title: `Semana ${pad(s.numero)} · ${s.titulo}`, description: s.resumen || undefined };
 }
 
 export default async function SemanaPage({ params }: Props) {
@@ -24,10 +24,15 @@ export default async function SemanaPage({ params }: Props) {
   const s = getSemana(slug);
   if (!s) notFound();
 
-  const publicadas = getPublicadas();
+  const todas = getSemanas();
+  const publicadas = todas.filter((p) => p.estado === "publicado");
   const idx = publicadas.findIndex((p) => p.slug === s.slug);
   const anterior = publicadas[idx - 1];
   const siguiente = publicadas[idx + 1];
+  // Si no hay una semana escrita después, se anuncia la próxima del calendario previsto.
+  const prevista = siguiente ? undefined : todas.find((p) => p.estado === "pendiente" && p.inicio > s.inicio);
+  const anio = new Date(s.fin).getUTCFullYear();
+  const secciones = s.toc.filter((item) => item.level === 2);
 
   return (
     <article className="entrada">
@@ -39,7 +44,8 @@ export default async function SemanaPage({ params }: Props) {
           {pad(s.numero)}
         </div>
         <p className="kicker" data-in style={{ ["--d" as string]: ".06s" }}>
-          Semana {s.numero} · {fechaLarga(s.inicio)} — {fechaLarga(s.fin)}        </p>
+          Semana {pad(s.numero)} de {todas.length} · {rango(s)} {anio}
+        </p>
         <h1 className="entrada-title" data-in style={{ ["--d" as string]: ".12s" }}>
           {s.titulo}
         </h1>
@@ -49,7 +55,7 @@ export default async function SemanaPage({ params }: Props) {
           </p>
         )}
         {s.etiquetas.length > 0 && (
-          <ul className="tags" data-in style={{ ["--d" as string]: ".24s" }}>
+          <ul className="tags" aria-label="Etiquetas" data-in style={{ ["--d" as string]: ".24s" }}>
             {s.etiquetas.map((t) => (
               <li key={t}>#{t}</li>
             ))}
@@ -57,75 +63,51 @@ export default async function SemanaPage({ params }: Props) {
         )}
       </header>
 
-      <div className="entrada-grid">
-        <div className="entrada-main">
-          <div className="prose glass" data-reveal dangerouslySetInnerHTML={{ __html: s.html }} />
-          <ProseEnhancer />
-        </div>
+      {secciones.length > 1 && (
+        <nav className="entrada-toc" aria-label="Índice de la semana" data-in style={{ ["--d" as string]: ".3s" }}>
+          <span className="mono">en esta semana</span>
+          <ul>
+            {secciones.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`}>{item.text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
-        <aside className="entrada-aside" aria-label="Detalles de la semana" data-reveal>
-          <div className="aside-card glass">
-            <span className="aside-kicker mono">ficha de entrada</span>
-            <dl className="aside-meta">
-              <div>
-                <dt className="mono">Semana</dt>
-                <dd>{pad(s.numero)} / {String(publicadas.length).padStart(2, "0")} escritas</dd>
-              </div>
-              <div>
-                <dt className="mono">Periodo</dt>
-                <dd>{fechaLarga(s.inicio)}</dd>
-              </div>
-            </dl>
-
-            {s.etiquetas.length > 0 && (
-              <div className="aside-block">
-                <span className="aside-kicker mono">etiquetas</span>
-                <ul className="tags">
-                  {s.etiquetas.map((t) => (
-                    <li key={t}>#{t}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {s.toc.length > 0 && (
-              <nav className="aside-block entrada-toc" aria-label="Índice de la semana">
-                <span className="aside-kicker mono">en esta semana</span>
-                <ul>
-                  {s.toc.map((item) => (
-                    <li key={item.id} className={item.level === 3 ? "is-sub" : ""}>
-                      <a href={`#${item.id}`}>{item.text}</a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            )}
-
-            <div className="aside-block aside-links">
-              <Link href="/semanas" className="mono">
-                ← Índice de semanas
-              </Link>
-            </div>
-          </div>
-        </aside>
+      <div className="entrada-main">
+        <div className="prose glass" data-reveal dangerouslySetInnerHTML={{ __html: s.html }} />
+        <ProseEnhancer />
       </div>
 
       <nav className="entrada-nav" aria-label="Otras semanas">
         {anterior ? (
-          <Link href={`/semanas/${anterior.slug}`} className="nav-card glass spot" data-tilt>
+          <Link href={`/semanas/${anterior.slug}`} className="nav-card glass spot" rel="prev" data-tilt>
             <span className="mono">← semana {pad(anterior.numero)}</span>
             <strong>{anterior.titulo}</strong>
           </Link>
         ) : (
-          <span />
+          <div className="nav-card nav-card--hito">
+            <span className="mono">inicio del diario</span>
+            <strong>Aquí empieza el curso</strong>
+          </div>
         )}
         {siguiente ? (
-          <Link href={`/semanas/${siguiente.slug}`} className="nav-card glass spot next" data-tilt>
+          <Link href={`/semanas/${siguiente.slug}`} className="nav-card glass spot next" rel="next" data-tilt>
             <span className="mono">semana {pad(siguiente.numero)} →</span>
             <strong>{siguiente.titulo}</strong>
           </Link>
+        ) : prevista ? (
+          <div className="nav-card nav-card--hito next">
+            <span className="mono">semana {pad(prevista.numero)} · pendiente</span>
+            <strong>Prevista: {rango(prevista)}</strong>
+          </div>
         ) : (
-          <span />
+          <div className="nav-card nav-card--hito next">
+            <span className="mono">fin del calendario</span>
+            <strong>Última semana del diario</strong>
+          </div>
         )}
       </nav>
     </article>

@@ -31,8 +31,9 @@ export const viewport: Viewport = {
   themeColor: "#07060b",
 };
 
-// Se ejecuta antes de pintar: si la intro ya se vio en esta sesión, no se muestra.
-const introScript = `try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.intro='seen'}catch(e){document.documentElement.dataset.intro='seen'}`;
+// Se ejecuta antes de pintar. La intro solo se muestra en la portada y una única vez
+// por navegador: quien entra directo a una semana (p. ej. un enlace compartido) va al contenido.
+const introScript = `try{if(location.pathname!=='/'||localStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.intro='seen'}catch(e){document.documentElement.dataset.intro='seen'}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // Semanas escritas para el desplegable del menú

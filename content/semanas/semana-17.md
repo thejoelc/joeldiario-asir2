@@ -7,6 +7,21 @@ resumen: ""              # una o dos frases que salen en la tarjeta
 etiquetas: []            # ej: [ethazi, redes, linux]
 ---
 
-Escribe aquí cómo ha ido la semana: el reto Ethazi, lo que habéis hecho en clase, problemas, lo que has aprendido...
+## Qué hicimos
 
-Puedes usar **Markdown**: títulos con `##`, listas con `-`, código con tres comillas invertidas, imágenes con `![texto](/imagenes/foto.png)` (guárdalas en `public/imagenes/`).
+Cómo ha ido la semana: el reto Ethazi, lo que habéis hecho en clase, en qué módulos.
+
+## Qué decidimos
+
+Decisiones del grupo o tuyas y por qué (diseño de red, herramientas, reparto de tareas…). Si no hubo ninguna, borra esta sección.
+
+## Qué aprendí
+
+Lo nuevo que has entendido, problemas que te costaron y dudas que quedan abiertas.
+
+<!--
+Consejos (este comentario no sale en la web):
+- Las tres secciones de arriba crean el índice "en esta semana" debajo del título.
+- Puedes usar Markdown: listas con -, código con tres comillas invertidas,
+  imágenes con ![texto](/imagenes/foto.png) (guárdalas en public/imagenes/).
+-->
