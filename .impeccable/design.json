@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T13:30:00Z",
+  "title": "Design System: Joel Caranqui · ASIR2",
+  "extensions": {
+    "colorMeta": {
+      "noche-tinta": { "role": "neutral", "displayName": "Noche Tinta", "canonical": "#07080d", "tonalRamp": ["#030406", "#07080d", "#0d1018", "#151926", "#202536", "#33384b", "#5a5f74", "#9a9db0"] },
+      "noche-panel": { "role": "neutral", "displayName": "Noche Panel", "canonical": "#0d1018", "tonalRamp": ["#07080d", "#0d1018", "#141826", "#1d2233", "#2a3043", "#40465b", "#666c82", "#a3a7b8"] },
+      "texto-luna": { "role": "neutral", "displayName": "Texto Luna", "canonical": "#eeedf7", "tonalRamp": ["#2a2938", "#45435a", "#625f7e", "#8580a2", "#a19eba", "#c6c3da", "#eeedf7", "#f8f7fc"] },
+      "texto-lavanda-gris": { "role": "neutral", "displayName": "Lavanda Gris", "canonical": "#a19eba", "tonalRamp": ["#2b2938", "#43405a", "#5e5a7a", "#8580a2", "#a19eba", "#bdbbd1", "#d8d6e6", "#efeef6"] },
+      "texto-apagado": { "role": "neutral", "displayName": "Texto Apagado", "canonical": "#8580a2", "tonalRamp": ["#221f30", "#38344d", "#4f4a6b", "#6a6588", "#8580a2", "#a29eba", "#c2bfd3", "#e2e0eb"] },
+      "indigo-pantalla": { "role": "primary", "displayName": "Índigo Pantalla", "canonical": "#818cf8", "tonalRamp": ["#1e1b4b", "#312e81", "#3730a3", "#4f46e5", "#6366f1", "#818cf8", "#c7d2fe", "#eef2ff"] },
+      "cian-prompt": { "role": "secondary", "displayName": "Cian Prompt", "canonical": "#22d3ee", "tonalRamp": ["#083344", "#164e63", "#155e75", "#0e7490", "#0891b2", "#22d3ee", "#a5f3fc", "#ecfeff"] },
+      "violeta-fosforo": { "role": "secondary", "displayName": "Violeta Fósforo", "canonical": "#a78bfa", "tonalRamp": ["#2e1065", "#4c1d95", "#5b21b6", "#6d28d9", "#8b5cf6", "#a78bfa", "#c4b5fd", "#f5f3ff"] },
+      "lavanda-clara": { "role": "secondary", "displayName": "Lavanda Clara", "canonical": "#c4b5fd", "tonalRamp": ["#2e1065", "#4c1d95", "#6d28d9", "#8b5cf6", "#a78bfa", "#c4b5fd", "#ddd6fe", "#f5f3ff"] },
+      "azul-enlace": { "role": "tertiary", "displayName": "Azul Enlace", "canonical": "#60a5fa", "tonalRamp": ["#172554", "#1e3a8a", "#1d4ed8", "#2563eb", "#3b82f6", "#60a5fa", "#bfdbfe", "#eff6ff"] },
+      "indigo-hielo": { "role": "tertiary", "displayName": "Índigo Hielo", "canonical": "#c7d2fe", "tonalRamp": ["#1e1b4b", "#312e81", "#4338ca", "#6366f1", "#818cf8", "#a5b4fc", "#c7d2fe", "#eef2ff"] },
+      "verde-online": { "role": "tertiary", "displayName": "Verde Online", "canonical": "#34d399", "tonalRamp": ["#022c22", "#064e3b", "#065f46", "#047857", "#10b981", "#34d399", "#a7f3d0", "#ecfdf5"] },
+      "ambar-aviso": { "role": "tertiary", "displayName": "Ámbar Aviso", "canonical": "#fbbf24", "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#d97706", "#fbbf24", "#fde68a", "#fffbeb"] },
+      "cristal-noche": { "role": "neutral", "displayName": "Cristal Noche", "canonical": "rgba(13, 16, 26, 0.72)" },
+      "codigo-fondo": { "role": "neutral", "displayName": "Fondo de Código", "canonical": "#0a0912" },
+      "menu-solido": { "role": "neutral", "displayName": "Menú Sólido", "canonical": "#08070e" },
+      "linea-tenue": { "role": "neutral", "displayName": "Línea Tenue", "canonical": "rgba(255, 255, 255, 0.08)" },
+      "linea-media": { "role": "neutral", "displayName": "Línea Media", "canonical": "rgba(255, 255, 255, 0.16)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Solo el nombre del hero, en mayúsculas; primera línea en contorno." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de sección, número gigante de la semana y 404." },
+      "title": { "displayName": "Title", "purpose": "Título de cada entrada semanal." },
+      "card-title": { "displayName": "Card title", "purpose": "Títulos de tarjetas de semana y módulos." },
+      "body": { "displayName": "Body", "purpose": "Texto general y entradillas." },
+      "prose": { "displayName": "Prose", "purpose": "Lectura de las entradas semanales." },
+      "label": { "displayName": "Label", "purpose": "Kickers, cabeceras de bento, metadatos y terminal." },
+      "mono-small": { "displayName": "Mono pequeña", "purpose": "Chips, etiquetas, fechas y botones de terminal." }
+    },
+    "shadows": [
+      { "name": "flotante-profunda", "value": "0 30px 80px -20px rgba(0, 0, 0, 0.7)", "purpose": "Terminal y desplegable de semanas (0.95 en este)." },
+      { "name": "nav-scroll", "value": "0 12px 40px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.05)", "purpose": "Cápsula del nav cuando la página ha hecho scroll." },
+      { "name": "hover-indigo", "value": "0 24px 48px -22px rgba(99, 102, 241, 0.4)", "purpose": "Tarjetas de semana enlazadas al pasar el ratón." },
+      { "name": "brillo-marca", "value": "0 0 24px rgba(129, 140, 248, 0.45)", "purpose": "Monograma JC y barra de progreso." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Curva de salida por defecto para transiciones, hover y apariciones." },
+      { "name": "ease-io", "value": "cubic-bezier(0.7, 0, 0.2, 1)", "purpose": "Entrada y salida de la intro." },
+      { "name": "reveal", "value": "opacity/translateY(20px) 0.55s var(--ease)", "purpose": "Aparición de bloques al entrar en pantalla, con retardo escalonado --d." },
+      { "name": "hover-rapido", "value": "0.2s–0.3s", "purpose": "Cambios de color y borde." },
+      { "name": "ambiente-lento", "value": "22s–30s ease-in-out infinite alternate", "purpose": "Deriva de los blobs del fondo." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "960px" },
+      { "name": "movil", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Cápsula clara para la acción principal (404).",
+      "html": "<a class=\"ds-btn\" href=\"#\">Volver al inicio</a>",
+      "css": ".ds-btn { display: inline-block; padding: 0.8rem 1.5rem; border-radius: 999px; background: #eeedf7; color: #07080d; font-family: var(--f-body), Manrope, system-ui, sans-serif; font-weight: 600; text-decoration: none; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn:hover { transform: translateY(-3px); } .ds-btn:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }"
+    },
+    {
+      "name": "CTA grande",
+      "kind": "button",
+      "refersTo": "button-cta",
+      "description": "Tarjeta-botón a ancho completo con flecha circular que gira.",
+      "html": "<a class=\"ds-btn-big\" href=\"#\"><span>Ver todas las semanas<small>10 de 21 publicadas</small></span><i>→</i></a>",
+      "css": ".ds-btn-big { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.6rem 2rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: linear-gradient(110deg, rgba(167,139,250,0.14), rgba(34,211,238,0.08)); color: #eeedf7; text-decoration: none; transition: border-color 0.4s, transform 0.5s cubic-bezier(0.22,1,0.36,1); } .ds-btn-big > span { display: flex; flex-direction: column; gap: 0.3rem; font-family: var(--f-body), Manrope, sans-serif; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.025em; line-height: 1.15; } .ds-btn-big small { font-size: 0.78rem; font-weight: 400; color: #a19eba; } .ds-btn-big > i { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; font-style: normal; font-size: 1.4rem; background: #eeedf7; color: #07080d; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); } .ds-btn-big:hover { border-color: rgba(167,139,250,0.5); transform: translateY(-3px); } .ds-btn-big:hover > i { transform: rotate(-45deg) scale(1.08); } .ds-btn-big:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }"
+    },
+    {
+      "name": "Tarjeta de semana",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Tarjeta enlazada del diario: chip de semana, fecha, título, resumen, etiquetas y flecha.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card-top\"><span class=\"ds-card-num\">SEM 05</span><span class=\"ds-card-date\">19 oct 2026</span></div><h3 class=\"ds-card-title\">Replanteando la red</h3><p class=\"ds-card-text\">Separar departamentos, ubicar servidores y decidir qué se ve desde Internet.</p><div class=\"ds-card-foot\"><ul class=\"ds-tags\"><li>#ethazi</li><li>#redes</li></ul><span class=\"ds-card-arrow\">→</span></div></a>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.35rem 1.35rem 1.2rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(13,16,26,0.88); color: #eeedf7; text-decoration: none; max-width: 420px; transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), border-color 0.35s, box-shadow 0.35s; } .ds-card:hover { border-color: rgba(255,255,255,0.16); box-shadow: 0 24px 48px -22px rgba(99,102,241,0.4); } .ds-card:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; } .ds-card-top { display: flex; justify-content: space-between; align-items: center; } .ds-card-num { font-family: var(--f-mono), 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; padding: 0.22rem 0.6rem; border-radius: 6px; background: rgba(129,140,248,0.14); color: #c7d2fe; } .ds-card-date { font-size: 0.72rem; color: #8580a2; } .ds-card-title { margin: 0.2rem 0 0; font-family: var(--f-body), Manrope, sans-serif; font-weight: 700; font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.02em; } .ds-card-text { margin: 0; font-size: 0.92rem; color: #a19eba; } .ds-card-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.5rem; } .ds-tags { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.4rem; } .ds-tags li { font-family: var(--f-mono), monospace; font-size: 0.72rem; padding: 0.2rem 0.55rem; border-radius: 7px; border: 1px solid rgba(255,255,255,0.08); color: #a19eba; } .ds-card-arrow { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16); transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), background 0.4s, color 0.4s; } .ds-card:hover .ds-card-arrow { transform: rotate(-45deg); background: #eeedf7; color: #07080d; }"
+    },
+    {
+      "name": "Tarjeta pendiente",
+      "kind": "card",
+      "refersTo": "card-pendiente",
+      "description": "Semana del calendario previsto, sin enlace.",
+      "html": "<div class=\"ds-card-pend\"><span class=\"ds-card-num\">SEM 14</span><h3>Semana 14</h3><p>// pendiente de escribir</p></div>",
+      "css": ".ds-card-pend { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.35rem; min-height: 150px; max-width: 420px; border-radius: 12px; border: 1px dashed rgba(255,255,255,0.16); background: repeating-linear-gradient(-45deg, transparent 0 10px, rgba(255,255,255,0.012) 10px 20px); color: #8580a2; } .ds-card-pend .ds-card-num { align-self: flex-start; font-family: var(--f-mono), monospace; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; padding: 0.22rem 0.6rem; border-radius: 6px; background: rgba(255,255,255,0.05); } .ds-card-pend h3 { margin: 0; font-size: 1.2rem; } .ds-card-pend p { margin: auto 0 0; font-size: 0.8rem; }"
+    },
+    {
+      "name": "Píldoras de estado",
+      "kind": "chip",
+      "refersTo": "pill-ok",
+      "description": "Estado real de un módulo: al día o a reforzar.",
+      "html": "<span class=\"ds-pill ds-ok\">al día</span> <span class=\"ds-pill ds-warn\">a reforzar</span>",
+      "css": ".ds-pill { font-size: 0.68rem; padding: 0.14rem 0.5rem; border-radius: 999px; border: 1px solid transparent; font-family: var(--f-body), Manrope, sans-serif; } .ds-ok { color: #34d399; border-color: rgba(52,211,153,0.28); background: rgba(52,211,153,0.08); } .ds-warn { color: #fbbf24; border-color: rgba(251,191,36,0.3); background: rgba(251,191,36,0.08); }"
+    },
+    {
+      "name": "Navegación",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Cápsula flotante con monograma, enlaces y estado online.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-logo\" href=\"#\"><b>JC</b>joel<span>.caranqui</span></a><div class=\"ds-links\"><a href=\"#\" aria-current=\"page\">Inicio</a><a href=\"#\">Semanas ▾</a></div><span class=\"ds-status\"><i></i>2º ASIR</span></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.6rem 0.55rem 0.8rem; border-radius: 999px; background: rgba(6,5,10,0.9); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 12px 40px -12px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.05); color: #eeedf7; } .ds-logo { display: flex; align-items: center; gap: 0.6rem; font-family: var(--f-mono), monospace; font-size: 0.88rem; color: #eeedf7; text-decoration: none; } .ds-logo b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; font-family: var(--f-display), Syne, sans-serif; font-weight: 800; font-size: 0.85rem; color: #07080d; background: linear-gradient(110deg, #c4b5fd 0%, #818cf8 35%, #60a5fa 65%, #22d3ee 100%); box-shadow: 0 0 24px rgba(129,140,248,0.45); } .ds-logo span { color: #a19eba; } .ds-links { display: flex; gap: 0.25rem; } .ds-links a { padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.92rem; color: #a19eba; text-decoration: none; transition: color 0.25s, background 0.25s; } .ds-links a:hover { color: #eeedf7; background: rgba(255,255,255,0.06); } .ds-links a[aria-current=page] { color: #eeedf7; background: rgba(129,140,248,0.16); box-shadow: inset 0 0 0 1px rgba(129,140,248,0.3); } .ds-links a:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; } .ds-status { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.85rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.08); font-family: var(--f-mono), monospace; font-size: 0.78rem; color: #a19eba; } .ds-status i { width: 7px; height: 7px; border-radius: 50%; background: #34d399; }"
+    },
+    {
+      "name": "Terminal",
+      "kind": "custom",
+      "refersTo": "terminal",
+      "description": "Componente firma: terminal interactiva con comandos rápidos.",
+      "html": "<div class=\"ds-term\"><div class=\"ds-term-bar\"><i></i><i></i><i></i><span>joel@asir2: ~</span></div><div class=\"ds-term-body\"><p><b>$ whoami</b></p><p class=\"ds-out\">joel · 2º ASIR · <span class=\"ds-okc\">10/21 semanas</span></p><p><b>$</b> <span class=\"ds-cur\"></span></p></div><div class=\"ds-term-hints\"><button>help</button><button>reto</button><button>recientes</button></div></div>",
+      "css": ".ds-term { max-width: 440px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); background: rgba(13,16,26,0.72); font-family: var(--f-mono), 'JetBrains Mono', monospace; font-size: 0.84rem; color: #eeedf7; box-shadow: 0 30px 80px -20px rgba(0,0,0,0.7), 0 0 0 1px rgba(129,140,248,0.08) inset; } .ds-term-bar { display: flex; align-items: center; gap: 7px; padding: 0.7rem 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); } .ds-term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; } .ds-term-bar i:nth-child(2) { background: #febc2e; } .ds-term-bar i:nth-child(3) { background: #28c840; } .ds-term-bar span { margin-left: auto; color: #8580a2; font-size: 0.75rem; } .ds-term-body { padding: 0.95rem 1.1rem; } .ds-term-body p { margin: 0 0 0.2rem; } .ds-term-body b { color: #22d3ee; font-weight: 600; } .ds-out { color: #a19eba; } .ds-okc { color: #34d399; } .ds-cur { display: inline-block; width: 8px; height: 1.05em; vertical-align: text-bottom; background: #a78bfa; } .ds-term-hints { display: flex; gap: 0.35rem; padding: 0.55rem 0.9rem; border-top: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); } .ds-term-hints button { border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); color: #a19eba; font: inherit; font-size: 0.72rem; padding: 0.2rem 0.55rem; border-radius: 6px; cursor: pointer; transition: color 0.2s, border-color 0.2s, background 0.2s; } .ds-term-hints button:hover { color: #eeedf7; border-color: #a78bfa; background: rgba(129,140,248,0.14); } .ds-term-hints button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Consola Nocturna",
+    "overview": "La web es la pantalla de un administrador de sistemas trabajando de noche: un fondo casi negro con una rejilla tenue, tres manchas de luz violeta, azul y cian que se desplazan muy despacio, y encima, superficies oscuras donde el texto brilla como en un monitor. El vocabulario es el de la terminal: prompts, `## ` delante de los títulos, `// snippet` sobre el código, `sys.profile // joel@asir2`, un LED verde que late con «2º ASIR». No es decoración temática pegada encima; es el idioma en el que la web habla de redes, servidores y del reto Ethazi.\n\nLa estructura es plana con brillos: las superficies descansan oscuras y quietas, y la luz aparece como respuesta (un halo que sigue al ratón, un borde que se enciende en cian, una flecha que gira, una barra que se llena con el degradado). La densidad es media: secciones amplias con mucho aire en la portada y una lectura cómoda a dos columnas en cada semana. La tipografía hace el trabajo pesado del carácter: Syne enorme en mayúsculas para el nombre y las secciones, Manrope para leer y JetBrains Mono para todo lo que es «dato del sistema».",
+    "keyCharacteristics": [
+      "Fondo noche (#07080d) con rejilla de 48px enmascarada, ruido sutil y tres blobs desenfocados en movimiento lento.",
+      "Un único degradado de marca, lavanda → índigo → azul → cian, usado en marca, progreso y texto destacado.",
+      "Etiquetas y metadatos en mono, a menudo en mayúsculas con tracking amplio, con sintaxis de terminal.",
+      "Superficies planas y oscuras; la luz (halo, borde cian, sombra de color) solo aparece al interactuar.",
+      "Movimiento con una curva de salida suave (`cubic-bezier(0.22, 1, 0.36, 1)`) y respeto total a `prefers-reduced-motion`."
+    ],
+    "rules": [
+      { "name": "La Regla de la Luz Prestada", "body": "Los acentos casi nunca son sólidos: se usan como luz translúcida (0.08–0.3) sobre la noche. Un acento al 100% está reservado para texto pequeño, puntos de estado y el degradado de marca.", "section": "colors" },
+      { "name": "La Regla del Semáforo Honesto", "body": "Verde y ámbar solo comunican estado real (al día / a reforzar, copiado, online). Nunca como decoración.", "section": "colors" },
+      { "name": "La Regla de las Tres Voces", "body": "Syne grita (nombre, secciones, números), Manrope cuenta (títulos de semana, prosa) y Mono informa (todo dato, estado o etiqueta). Un texto nunca toma la voz de otra familia.", "section": "typography" },
+      { "name": "La Regla de la Sintaxis", "body": "Los prefijos de terminal (`## `, `// `, `joel@asir2`, `sys.`) son tipografía, no ornamento: van en mono, en Cian Prompt o Texto Apagado, y siempre acompañan contenido real.", "section": "typography" },
+      { "name": "La Regla de la Pantalla Apagada", "body": "En reposo, nada brilla salvo la marca y el LED de estado. Cualquier otro halo, sombra de color o borde encendido es respuesta a una acción del usuario.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** mantener el fondo en Noche Tinta (#07080d) con la rejilla, el ruido y los blobs detrás de todo; el contenido nunca va sobre un fondo claro.",
+      "**Do** usar el degradado de marca (lavanda → índigo → azul → cian) para la marca, el progreso y un único texto destacado por pantalla.",
+      "**Do** escribir metadatos, fechas, etiquetas y kickers en JetBrains Mono, con sintaxis de terminal cuando aporte (`## `, `// `, `joel@asir2`).",
+      "**Do** dejar las superficies planas en reposo y reservar halos, bordes cian y sombras índigo para el hover y el foco.",
+      "**Do** usar la curva `cubic-bezier(0.22, 1, 0.36, 1)` para transiciones y apariciones (0.3–0.65s), y desactivar el movimiento con `prefers-reduced-motion`.",
+      "**Do** mantener el anillo de foco cian de 2px con 3px de separación en todo elemento interactivo."
+    ],
+    "donts": [
+      "**Don't** usar los acentos como fondos sólidos grandes; van translúcidos (0.08–0.3).",
+      "**Don't** usar verde o ámbar para decorar; solo para estado real.",
+      "**Don't** aplicar `backdrop-filter` a listas largas de tarjetas; usa el fondo casi opaco.",
+      "**Don't** mezclar familias: Syne no va en párrafos ni Manrope en metadatos de sistema.",
+      "**Don't** añadir sombras negras genéricas a tarjetas en reposo."
+    ]
+  }
+}
