@@ -18,6 +18,13 @@ export const metadata: Metadata = {
   },
   description:
     "Portafolio y diario semanal de Joel Caranqui, estudiante de 2º de ASIR: el reto Ethazi y lo que aprendo en clase.",
+  // No indexar el sitio en buscadores
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: { index: false, follow: false, noimageindex: true },
+  },
 };
 
 export const viewport: Viewport = {
