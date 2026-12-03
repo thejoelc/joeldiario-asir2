@@ -66,9 +66,10 @@ export default function Effects() {
     addEventListener("pointermove", onMove, { passive: true });
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll);
-    onScroll();
+    const primer = requestAnimationFrame(onScroll);
 
     return () => {
+      cancelAnimationFrame(primer);
       if (raf) cancelAnimationFrame(raf);
       removeEventListener("pointermove", onMove);
       removeEventListener("scroll", onScroll);

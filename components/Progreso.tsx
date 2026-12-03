@@ -10,7 +10,7 @@ export default function Progreso({ publicadas, total }: { publicadas: number; to
           <span className="progress-sub mono">({pendientes} pendientes)</span>
         </span>
       </div>
-      <div className="progress-track" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+      <div className="progress-track" role="progressbar" aria-label="Progreso del curso" aria-valuetext={`${publicadas} de ${total} semanas`} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
         <div className="progress-fill" style={{ ["--pct" as string]: `${pct}%` }} />
       </div>
       <div className="progress-milestones mono">

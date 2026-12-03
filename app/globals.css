@@ -408,8 +408,7 @@ html[data-intro="seen"] .intro {
   font-family: var(--f-mono), monospace;
   font-size: clamp(0.75rem, 2.6vw, 0.9rem);
   color: var(--muted);
-  opacity: 0;
-  animation: fadeUp 0.35s var(--ease) 0.75s forwards;
+  /* visible desde el primer frame: es el LCP de la portada */
   white-space: nowrap;
 }
 .intro-prompt {
@@ -422,7 +421,7 @@ html[data-intro="seen"] .intro {
   width: 0;
   border-right: 2px solid var(--v);
   animation:
-    typeIn 0.55s steps(20) 0.9s forwards,
+    typeIn 0.55s steps(20) 0.15s forwards,
     caretBlink 0.7s steps(1) infinite;
 }
 @keyframes typeIn {
